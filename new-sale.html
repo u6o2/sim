@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c2c">
+  <meta name="description" content="سجّل بيع خط جديد واحسب ربحك في SimSell.">
+  <title>بيع خط جديد | SimSell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-page="new-sale">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div id="sidebar-scrim" class="sidebar-scrim" hidden></div>
+    <main class="app-main">
+      <header id="app-header" class="topbar"></header>
+      <div class="page-wrap">
+        <div id="app-notice" class="notice app-notice" role="status" aria-live="polite" hidden></div>
+        <section class="page-section active">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow">تسجيل عملية جديدة</span>
+              <h1>بيع خط جديد</h1>
+              <p class="muted">سجّل بيانات الخط والزبون، وسيُحسب الربح تلقائياً.</p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-icon stat-icon-green">↗</span>
+              <div><small>مبيعات هذا الشهر</small><strong id="stat-month-sales">0</strong></div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon stat-icon-blue">د.ع</span>
+              <div><small>صافي الربح هذا الشهر</small><strong id="stat-month-profit">0 د.ع</strong></div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon stat-icon-amber">▦</span>
+              <div><small>الخدمات المسجلة</small><strong id="stat-services">0</strong></div>
+            </article>
+          </div>
+
+          <div class="content-card">
+            <div class="card-heading">
+              <div><h2>تفاصيل البيع</h2><p class="muted">الحقول ذات النجمة مطلوبة.</p></div>
+              <span class="card-heading-icon" aria-hidden="true">＋</span>
+            </div>
+            <form id="sale-form">
+              <div class="form-grid">
+                <label class="field field-wide">
+                  <span>الخدمة ونوع الخط <b>*</b></span>
+                  <select id="sale-service" name="service_id" required>
+                    <option value="">اختر الخدمة المسجلة</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>رقم الخط المباع <b>*</b></span>
+                  <input name="phone_number" type="tel" inputmode="tel" placeholder="07xxxxxxxxx" maxlength="30" required>
+                </label>
+                <label class="field">
+                  <span>اسم الزبون <b>*</b></span>
+                  <input name="customer_name" type="text" maxlength="120" placeholder="اسم الزبون الكامل" required>
+                </label>
+                <label class="field">
+                  <span>تاريخ البيع <b>*</b></span>
+                  <input id="sale-date" name="sold_at" type="date" required>
+                </label>
+                <label class="field">
+                  <span>سعر البيع للزبون (د.ع) <b>*</b></span>
+                  <input id="sale-price" name="sale_price" type="number" min="0" step="1" placeholder="0" required>
+                </label>
+              </div>
+              <div class="profit-preview">
+                <span class="profit-preview-icon" aria-hidden="true">＝</span>
+                <div>
+                  <small>الربح الصافي المتوقع</small>
+                  <strong id="sale-profit-preview">— د.ع</strong>
+                  <span id="sale-profit-breakdown">اختر خدمة لعرض تفاصيل الحسبة.</span>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="button button-primary" type="submit">حفظ عملية البيع</button>
+                <button class="button button-secondary" type="reset">مسح الحقول</button>
+              </div>
+            </form>
+          </div>
+          <div id="no-services-hint" class="empty-hint" hidden>
+            <strong>ما عندك خدمات مسجلة بعد.</strong>
+            <span>أضف نوع الخط وأسعاره من صفحة الخدمات حتى تبدأ بتسجيل المبيعات.</span>
+            <a class="link-button" href="./services.html">إضافة خدمة الآن</a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./common.js"></script>
+  <script src="./new-sale.js"></script>
+</body>
+</html>

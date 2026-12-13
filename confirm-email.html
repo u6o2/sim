@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c2c">
+  <meta name="description" content="تأكيد البريد الإلكتروني لحساب SimSell.">
+  <title>تأكيد البريد الإلكتروني | SimSell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="confirmation-screen">
+    <a class="brand confirmation-brand" href="./index.html" aria-label="SimSell">
+      <span class="brand-icon" aria-hidden="true">S</span>
+      <span>Sim<span class="brand-accent">Sell</span></span>
+    </a>
+    <section class="confirmation-card" aria-labelledby="confirmation-title">
+      <span class="confirmation-icon" id="confirmation-icon" aria-hidden="true">…</span>
+      <span class="eyebrow">حماية حسابك</span>
+      <h1 id="confirmation-title">جارٍ تأكيد بريدك الإلكتروني</h1>
+      <p class="muted" id="confirmation-description">لحظة من فضلك، نتحقق من رابط التأكيد.</p>
+      <div class="notice" id="confirmation-notice" role="status" aria-live="polite" hidden></div>
+      <a class="button button-primary confirmation-action" id="confirmation-action" href="./index.html">العودة لتسجيل الدخول</a>
+    </section>
+    <p class="confirmation-footnote">إذا انتهت صلاحية الرابط، ارجع إلى صفحة الدخول وأنشئ الحساب أو اطلب رابطاً جديداً.</p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./common.js"></script>
+  <script src="./confirm-email.js"></script>
+</body>
+</html>

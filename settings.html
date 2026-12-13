@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c2c">
+  <meta name="description" content="إعدادات حساب SimSell والاشتراك والمظهر.">
+  <title>الإعدادات | SimSell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-page="settings">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div id="sidebar-scrim" class="sidebar-scrim" hidden></div>
+    <main class="app-main">
+      <header id="app-header" class="topbar"></header>
+      <div class="page-wrap">
+        <div id="app-notice" class="notice app-notice" role="status" aria-live="polite" hidden></div>
+        <section class="page-section active">
+          <div class="page-heading">
+            <div><span class="eyebrow">إدارة الحساب</span><h1>الإعدادات</h1><p class="muted">خصّص مساحة العمل وإعدادات حسابك.</p></div>
+          </div>
+          <div class="settings-grid">
+            <article class="content-card settings-card">
+              <div class="card-heading"><div><h2>الاشتراك بالتطبيق</h2><p class="muted">حالة الفترة التجريبية والاشتراك.</p></div><span class="settings-icon">◷</span></div>
+              <div class="subscription-summary">
+                <span class="status-pill" id="subscription-status">جارٍ التحميل...</span>
+                <p>تنتهي التجربة في <strong id="settings-trial-end">—</strong></p>
+                <p class="muted" id="subscription-help">يمكنك إرسال طلب اشتراك للإدارة.</p>
+              </div>
+              <button class="button button-primary" id="request-subscription" type="button">طلب الاشتراك</button>
+            </article>
+
+            <article class="content-card settings-card">
+              <div class="card-heading"><div><h2>بيانات المكتب</h2><p class="muted">اسم المكتب الظاهر في لوحة العمل.</p></div><span class="settings-icon">⌂</span></div>
+              <form id="office-form" class="stack-form">
+                <label class="field"><span>اسم المكتب</span><input name="office_name" type="text" maxlength="100" placeholder="مثال: مكتب النور" required></label>
+                <button class="button button-secondary" type="submit">حفظ اسم المكتب</button>
+              </form>
+            </article>
+
+            <article class="content-card settings-card">
+              <div class="card-heading"><div><h2>المظهر</h2><p class="muted">اختر الثيم المناسب لك.</p></div><span class="settings-icon">◐</span></div>
+              <label class="field"><span>ثيم لوحة التحكم</span>
+                <select id="theme-select"><option value="light">فاتح</option><option value="dark">داكن</option></select>
+              </label>
+            </article>
+
+            <article class="content-card settings-card">
+              <div class="card-heading"><div><h2>تغيير كلمة المرور</h2><p class="muted">اختر كلمة مرور جديدة لحسابك.</p></div><span class="settings-icon">⌑</span></div>
+              <form id="password-form" class="stack-form">
+                <label class="field"><span>كلمة المرور الجديدة</span><input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+                <label class="field"><span>تأكيد كلمة المرور</span><input name="password_confirmation" type="password" minlength="8" autocomplete="new-password" required></label>
+                <button class="button button-secondary" type="submit">تحديث كلمة المرور</button>
+              </form>
+            </article>
+
+            <article class="content-card settings-card settings-support">
+              <div class="card-heading"><div><h2>التواصل مع الدعم</h2><p class="muted">أرسل استفسارك وسيُحفظ في قاعدة البيانات.</p></div><span class="settings-icon">✉</span></div>
+              <form id="support-form" class="stack-form">
+                <label class="field"><span>عنوان الرسالة</span><input name="subject" type="text" maxlength="150" required></label>
+                <label class="field"><span>التفاصيل</span><textarea name="message" rows="3" maxlength="3000" required></textarea></label>
+                <button class="button button-secondary" type="submit">إرسال للدعم</button>
+              </form>
+            </article>
+
+            <article class="content-card settings-card settings-danger">
+              <div class="card-heading"><div><h2>إجراءات الحساب</h2><p class="muted">تسجيل الخروج أو حذف الحساب وبياناته نهائياً.</p></div></div>
+              <div class="danger-actions">
+                <button class="button button-secondary" id="settings-signout" type="button">تسجيل الخروج</button>
+                <button class="button button-danger" id="delete-account" type="button">حذف الحساب</button>
+              </div>
+              <small class="muted">حذف الحساب يتطلب نشر دالة Supabase الخادمية الموضحة ضمن ملفات المشروع.</small>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./common.js"></script>
+  <script src="./settings.js"></script>
+</body>
+</html>

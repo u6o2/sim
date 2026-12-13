@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c2c">
+  <meta name="description" content="أدر أنواع الخطوط والخدمات والأسعار في SimSell.">
+  <title>الخدمات والأسعار | SimSell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-page="services">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div id="sidebar-scrim" class="sidebar-scrim" hidden></div>
+    <main class="app-main">
+      <header id="app-header" class="topbar"></header>
+      <div class="page-wrap">
+        <div id="app-notice" class="notice app-notice" role="status" aria-live="polite" hidden></div>
+        <section class="page-section active">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow">إدارة الأسعار</span>
+              <h1>الخدمات وأنواع الخطوط</h1>
+              <p class="muted">عرّف أكثر من خدمة، وسيتم استخدام أسعارها في احتساب ربح كل عملية.</p>
+            </div>
+          </div>
+          <div class="services-layout">
+            <div class="content-card">
+              <div class="card-heading">
+                <div><h2 id="service-form-title">إضافة خدمة جديدة</h2><p class="muted">تقدر تعدّل الخدمة لاحقاً بدون تغيير بيانات البيعات السابقة.</p></div>
+              </div>
+              <form id="service-form">
+                <input id="service-id" type="hidden">
+                <div class="form-grid">
+                  <label class="field field-wide"><span>اسم الخدمة <b>*</b></span><input name="service_name" type="text" maxlength="100" placeholder="مثال: باقة إنترنت شهرية" required></label>
+                  <label class="field"><span>نوع الخط <b>*</b></span>
+                    <select name="carrier" required>
+                      <option value="">اختر الشركة</option>
+                      <option value="asiacell">آسياسيل</option>
+                      <option value="zain_iraq">زين العراق</option>
+                    </select>
+                  </label>
+                  <label class="field"><span>سعر الخط (د.ع) <b>*</b></span><input name="line_cost" type="number" min="0" step="1" required></label>
+                  <label class="field"><span>سعر الرصيد المعبأ (د.ع) <b>*</b></span><input name="recharge_amount" type="number" min="0" step="1" required></label>
+                  <label class="field"><span>مبلغ الراجع الشهري (د.ع) <b>*</b></span><input name="monthly_return" type="number" min="0" step="1" required></label>
+                  <label class="field"><span>قيمة رصيد GB الراجع (د.ع) <b>*</b></span><input name="gb_credit_value" type="number" min="0" step="1" required></label>
+                  <label class="field"><span>سعر البيع للزبون (د.ع) <b>*</b></span><input name="sale_price" type="number" min="0" step="1" required></label>
+                </div>
+                <div class="profit-preview service-profit-preview">
+                  <span class="profit-preview-icon" aria-hidden="true">＝</span>
+                  <div><small>الربح المتوقع لكل خط</small><strong id="service-profit-preview">0 د.ع</strong><span>البيع + الراجع الشهري + رصيد GB − سعر الخط − الرصيد المعبأ</span></div>
+                </div>
+                <div class="form-actions">
+                  <button class="button button-primary" type="submit" id="save-service-button">حفظ الخدمة</button>
+                  <button class="button button-secondary" type="button" id="cancel-service-edit" hidden>إلغاء التعديل</button>
+                </div>
+              </form>
+            </div>
+            <div class="content-card table-card">
+              <div class="card-heading"><div><h2>الخدمات المسجلة</h2><p class="muted" id="service-count">جارٍ التحميل...</p></div></div>
+              <div class="table-wrap">
+                <table class="services-table">
+                  <thead><tr><th>الخدمة / الشركة</th><th>سعر الخط</th><th>الرصيد</th><th>الراجع شهري</th><th>راجع GB</th><th>سعر البيع</th><th>الربح</th><th>إجراءات</th></tr></thead>
+                  <tbody id="services-table-body"></tbody>
+                </table>
+              </div>
+              <div class="table-empty" id="services-empty" hidden>ما أضفت خدمات بعد.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./common.js"></script>
+  <script src="./services.js"></script>
+</body>
+</html>

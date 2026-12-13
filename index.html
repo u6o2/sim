@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c2c">
+  <meta name="description" content="سجّل الدخول إلى SimSell لإدارة مبيعات شرائح الاتصال.">
+  <title>تسجيل الدخول | SimSell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="auth-screen">
+    <section class="auth-brand" aria-label="عن SimSell">
+      <a class="brand" href="./index.html" aria-label="SimSell">
+        <span class="brand-icon" aria-hidden="true">S</span>
+        <span>Sim<span class="brand-accent">Sell</span></span>
+      </a>
+      <div class="auth-brand-copy">
+        <span class="eyebrow">إدارة أذكى لأعمالك</span>
+        <h1>كل خطوطك،<br>في مكان واحد.</h1>
+        <p>تابع مبيعات الشرائح، واحسب أرباحك، ونظّم خدماتك من لوحة واحدة.</p>
+        <div class="trial-label">ابدأ بفترة تجريبية مجانية لمدة شهر</div>
+      </div>
+      <span class="auth-brand-footer">بياناتك محفوظة بأمان في حسابك</span>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="auth-title">
+      <div class="auth-content">
+        <div id="auth-login-view">
+          <h2 id="auth-title">مرحباً بعودتك</h2>
+          <p class="muted">سجّل الدخول للمتابعة إلى لوحة التحكم.</p>
+          <div class="notice" id="auth-login-notice" role="status" aria-live="polite" hidden></div>
+          <form id="login-form" class="stack-form">
+            <label class="field">
+              <span>البريد الإلكتروني</span>
+              <input name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+            </label>
+            <label class="field">
+              <span>كلمة المرور</span>
+              <input name="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" required>
+            </label>
+            <button class="button button-primary" type="submit">تسجيل الدخول</button>
+          </form>
+          <p class="auth-switch">ما عندك حساب؟
+            <button class="link-button" type="button" data-auth-mode="signup">أنشئ حساباً جديداً</button>
+          </p>
+        </div>
+
+        <div id="auth-signup-view" hidden>
+          <h2>أنشئ حسابك</h2>
+          <p class="muted">ابدأ بإدارة مبيعاتك مع SimSell.</p>
+          <div class="notice notice-trial">تجربة مجانية لمدة شهر عند التسجيل.</div>
+          <div class="notice" id="auth-signup-notice" role="status" aria-live="polite" hidden></div>
+          <form id="signup-form" class="stack-form">
+            <label class="field">
+              <span>الاسم الكامل</span>
+              <input name="full_name" type="text" autocomplete="name" minlength="2" maxlength="120" required>
+            </label>
+            <label class="field">
+              <span>البريد الإلكتروني</span>
+              <input name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+            </label>
+            <label class="field">
+              <span>رقم الجوال <small>(اختياري)</small></span>
+              <input name="phone" type="tel" autocomplete="tel" maxlength="30">
+            </label>
+            <label class="field">
+              <span>كلمة المرور <small>(8 أحرف على الأقل)</small></span>
+              <input name="password" type="password" autocomplete="new-password" minlength="8" required>
+            </label>
+            <label class="field">
+              <span>تأكيد كلمة المرور</span>
+              <input name="password_confirmation" type="password" autocomplete="new-password" minlength="8" required>
+            </label>
+            <button class="button button-primary" type="submit">إنشاء الحساب</button>
+          </form>
+          <p class="auth-switch">لديك حساب؟
+            <button class="link-button" type="button" data-auth-mode="login">سجّل الدخول</button>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./common.js"></script>
+  <script src="./auth.js"></script>
+</body>
+</html>

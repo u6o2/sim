@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c2c">
+  <meta name="description" content="استعرض وابحث عن مبيعات الخطوط في SimSell.">
+  <title>البيعات | SimSell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-page="sales">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div id="sidebar-scrim" class="sidebar-scrim" hidden></div>
+    <main class="app-main">
+      <header id="app-header" class="topbar"></header>
+      <div class="page-wrap">
+        <div id="app-notice" class="notice app-notice" role="status" aria-live="polite" hidden></div>
+        <section class="page-section active">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow">سجل العمليات</span>
+              <h1>البيعات</h1>
+              <p class="muted">ابحث حسب التاريخ أو اسم الزبون أو رقم الخط.</p>
+            </div>
+          </div>
+          <div class="content-card">
+            <form id="sales-filter-form" class="filter-grid">
+              <label class="field"><span>من تاريخ</span><input name="date_from" type="date"></label>
+              <label class="field"><span>إلى تاريخ</span><input name="date_to" type="date"></label>
+              <label class="field"><span>اسم الزبون</span><input name="customer_name" type="search" placeholder="ابحث بالاسم"></label>
+              <label class="field"><span>رقم الخط</span><input name="phone_number" type="search" placeholder="ابحث بالرقم"></label>
+              <div class="filter-actions">
+                <button class="button button-primary" type="submit">بحث</button>
+                <button class="button button-secondary" id="clear-sales-filters" type="button">مسح</button>
+              </div>
+            </form>
+          </div>
+          <div class="content-card table-card">
+            <div class="card-heading table-heading">
+              <div><h2>الخطوط المباعة</h2><p class="muted" id="sales-result-count">جارٍ التحميل...</p></div>
+              <button class="button button-excel" id="export-sales" type="button">تحميل Excel</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>
+                  <th>الزبون</th><th>نوع الخط والخدمة</th><th>رقم الخط</th><th>تاريخ البيع</th><th>سعر البيع</th><th>الربح</th>
+                </tr></thead>
+                <tbody id="sales-table-body"></tbody>
+              </table>
+            </div>
+            <div class="table-empty" id="sales-empty" hidden>ماكو مبيعات تطابق البحث حالياً.</div>
+            <div class="pagination">
+              <button class="button button-secondary button-small" id="sales-prev" type="button">السابق</button>
+              <span id="sales-page-label">صفحة 1</span>
+              <button class="button button-secondary button-small" id="sales-next" type="button">التالي</button>
+            </div>
+            <div class="export-note">يمكنك تصفية النتائج بالتاريخ، ثم تنزيل ملف Excel للبيانات المطابقة.</div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="./common.js"></script>
+  <script src="./sales.js"></script>
+</body>
+</html>
